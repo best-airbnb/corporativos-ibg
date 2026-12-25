@@ -90,7 +90,7 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:15px;flex:none}
 <nav class="top" aria-label="Main"><div class="wrap">
 <a class="brand" href="#inicio" aria-label="Boreal, corporate stays in Ibagué – home"><svg class="bm" viewBox="0 0 274 372" aria-hidden="true"><use href="#b-mark"></use></svg><span class="bt"><svg class="bw" viewBox="0 0 656 169" aria-hidden="true"><use href="#b-word"></use></svg><span class="bs">Corporate stays · Ibagué</span></span></a>
 <div class="links"><a href="#apartamentos">Apartments</a><a href="#mapa">Locations</a><a href="#tarifas">2027 Rates</a><a href="#resenas">Reviews</a><a href="#convenio">Agreement</a></div>
-<a class="lang" href="../index.html" hreflang="es" lang="es" aria-label="Versión en español">ES</a>
+<a class="lang" href="../index.html" hreflang="es" lang="es" aria-label="Versión en español"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"></rect><rect y="5" width="30" height="10" fill="#f1bf00"></rect></svg>ES</a>
 <a class="btn" href="#cotizar">Get a quote</a>
 </div></nav>
 
@@ -367,6 +367,7 @@ input,select,textarea{min-height:48px;font:16px "DM Sans";padding:10px 12px;bord
 </div>
 <p class="pnote" style="margin:0 0 14px"><strong>Nightly prices</strong> that <strong>include a single COP 50,000 cleaning fee per stay</strong>. The published price is for <em>up to 2 guests</em>; in apartments 3 to 9, <strong>from the 3rd guest on, add COP 50,000 per person per night</strong>.</p>
 <div class="total"><div><div id="c-txt">4 nights · 2 guests · includes a single COP 50,000 cleaning fee</div><div class="brk" id="c-brk"><span style="background:var(--med)">4 mid</span></div></div><b id="c-tot">COP 770,000</b></div>
+<p class="av-msg" id="c-av" aria-live="polite"></p>
 </div>
 <div class="panel" role="tabpanel" id="p-ev" aria-labelledby="t-ev" hidden="">
 <div class="ev" id="ev"><div class="e" style="box-shadow:inset 4px 0 0 var(--alt)"><span class="when">Jan 1–11</span><div><b>Year-end and Epiphany</b> · <span style="color:var(--alt);font-weight:600">High</span><br><span class="note">High demand due to holidays and the Epiphany long weekend.</span></div></div><div class="e" style="box-shadow:inset 4px 0 0 var(--med)"><span class="when">Mid-March</span><div><b>National Colombian Music Festival</b> · <span style="color:var(--med);font-weight:600">Mid</span><br><span class="note">Duo competition and concerts across the city. 2027 dates to be confirmed.</span></div></div><div class="e" style="box-shadow:inset 4px 0 0 var(--alt)"><span class="when">Mar 20–28</span><div><b>Holy Week</b> · <span style="color:var(--alt);font-weight:600">High</span><br><span class="note">Holy Thursday and Good Friday are holidays; the only four-day weekend of the year.</span></div></div><div class="e" style="box-shadow:inset 4px 0 0 var(--alt)"><span class="when">Jun–Jul</span><div><b>Colombian Folk Festival</b> · <span style="color:var(--alt);font-weight:600">High</span><br><span class="note">Ibagué's biggest cultural event, with the San Juan and San Pedro celebrations. 2027 dates to be confirmed.</span></div></div><div class="e" style="box-shadow:inset 4px 0 0 var(--med)"><span class="when">Jul</span><div><b>Ibagué Festival</b> · <span style="color:var(--med);font-weight:600">Mid</span><br><span class="note">Traditional, popular and classical music. 2027 dates to be confirmed.</span></div></div><div class="e" style="box-shadow:inset 4px 0 0 var(--med)"><span class="when">Oct</span><div><b>Ibagué Ciudad Rock</b> · <span style="color:var(--med);font-weight:600">Mid</span><br><span class="note">International rock festival. 2027 dates to be confirmed.</span></div></div><div class="e" style="box-shadow:inset 4px 0 0 var(--alt)"><span class="when">Dec 12–31</span><div><b>Christmas season</b> · <span style="color:var(--alt);font-weight:600">High</span><br><span class="note">December 8 and 25 holidays plus year-end vacation.</span></div></div><p class="note">Long holiday weekends (Saturday to Monday) are also priced as high season. 2027 has 19 national holidays.</p></div>
@@ -754,6 +755,41 @@ footer.site-foot a{color:#d8d1c6;text-decoration:none;border-bottom:1px solid tr
 
 @media(max-width:600px){nav.top .wrap{gap:0}.lang{padding:8px 8px;margin-right:8px;font-size:10px}nav.top .btn{padding:0 14px!important;font-size:12px!important;letter-spacing:.14em!important;min-height:38px}}
 @media(max-width:430px){.brand .bs{display:none}.brand .bm{height:34px;width:25px}.brand .bw{height:22px;width:86px}}
+
+/* ===== Bandera del selector de idioma ===== */
+.lang{display:inline-flex;align-items:center;gap:8px}
+.lang .flag{width:21px;height:14px;display:block;box-shadow:0 0 0 1px rgba(28,27,25,.18);flex:none}
+@media(max-width:430px){.lang{gap:6px}.lang .flag{width:18px;height:12px}}
+/* ===== Disponibilidad ===== */
+.av-apt{border:0;background:none;padding:2px 0;align-self:flex-start;font:500 10.5px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line);transition:color .35s,border-color .35s}
+.av-back{position:fixed;inset:0;background:rgba(28,27,25,.45);z-index:70}
+.av-back[hidden],.av-panel[hidden]{display:none}
+.av-panel{position:fixed;z-index:71;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 80px rgba(28,27,25,.3);padding:28px;display:grid;gap:16px}
+.av-nav{display:flex;justify-content:flex-end;gap:8px;margin-bottom:-52px;position:relative;z-index:1}
+.av-nav button{width:36px;height:36px;border:1px solid var(--line);background:none;font:300 22px/1 Jost,sans-serif;color:var(--ink);cursor:pointer}
+.av-nav button:disabled{opacity:.3;cursor:default}
+.av-cal{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.avm h4{margin:6px 0 14px;font:400 20px "Bodoni Moda",serif}
+.avd{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font:400 13px/1 Jost,sans-serif}
+.avd span{padding:9px 0}
+.avd .h{font-size:10px;letter-spacing:.14em;color:var(--mut);padding:4px 0}
+.avd .f{background:var(--g2);color:var(--ink)}
+.avd .b{background:repeating-linear-gradient(135deg,#e2dbd0 0 3px,#f3efe8 3px 6px);color:#a39b8f;text-decoration:line-through}
+.avd .p{color:#c9c2b7}
+.av-leg{display:flex;gap:20px;font:400 12px Jost,sans-serif;color:var(--mut)}
+.av-leg span{display:flex;align-items:center;gap:8px}
+.av-leg i{width:16px;height:16px;display:block}
+.av-leg .f{background:var(--g2)}
+.av-leg .b{background:repeating-linear-gradient(135deg,#e2dbd0 0 3px,#f3efe8 3px 6px)}
+.av-panel .btn{justify-self:start}
+.av-msg{margin:12px 0 0;font:400 14px/1.5 Jost,sans-serif;display:none}
+.av-msg.on{display:block}
+.av-msg.ok{color:#4f6b4d}
+.av-msg.no{color:#8e3b2e}
+.out .av-msg{margin:0 0 12px}
+body.av-open{overflow:hidden}
+@media(hover:hover){.av-apt:hover{color:var(--ac);border-color:var(--ac)}.av-nav button:not(:disabled):hover{border-color:var(--ac);color:var(--ac)}}
+@media(max-width:600px){.av-panel{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:90dvh;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-left:0;border-right:0;border-bottom:0}.av-cal{grid-template-columns:1fr;gap:22px}.av-nav{margin-bottom:-48px}}
 /* ===== Efectos al pasar el cursor ===== */
 .btn,.chip,.tab,.rb,.sec,.apt .ft a,.rcard a,nav.top .links a,.d{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
 @media(hover:hover){
@@ -809,6 +845,15 @@ nav.top .btn{padding:0 14px}
 .apt .ft{flex-wrap:wrap}
 .rb .nm{font:inherit;white-space:normal}
 </style>
+<div class="av-back" id="av-back" hidden=""></div>
+<div class="av-panel" id="av-panel" role="dialog" aria-modal="true" aria-labelledby="av-t" hidden="">
+<div class="wa-hd"><div><p class="eyebrow">Availability</p><h3 id="av-t"></h3></div><button class="wa-x" id="av-x" type="button" aria-label="Close">×</button></div>
+<div class="av-nav"><button type="button" id="av-prev" aria-label="Previous months">‹</button><button type="button" id="av-next" aria-label="Next months">›</button></div>
+<div class="av-cal" id="av-cal"></div>
+<div class="av-leg"><span><i class="f"></i>Available</span><span><i class="b"></i>Booked</span></div>
+<p class="who" id="av-upd"></p>
+<button class="btn" id="av-wa" type="button">Ask on WhatsApp</button>
+</div>
 <button class="wa-fab" id="wa-fab" type="button" aria-haspopup="dialog" aria-controls="wa-panel" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.66 3.3 15.65c0 2.24.6 4.42 1.72 6.34L3.2 28.7l6.9-1.8a12.8 12.8 0 0 0 5.94 1.48h.01c7.03 0 12.75-5.67 12.75-12.66C28.8 8.66 23.07 3 16.04 3Zm0 23.24h-.01a10.6 10.6 0 0 1-5.4-1.47l-.39-.23-4.1 1.07 1.1-3.97-.26-.4a10.42 10.42 0 0 1-1.62-5.6c0-5.8 4.75-10.52 10.6-10.52 5.84 0 10.59 4.72 10.59 10.53 0 5.8-4.75 10.59-10.51 10.59Zm5.8-7.88c-.32-.16-1.88-.92-2.17-1.03-.29-.1-.5-.16-.71.16-.21.31-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.57-.94-.84-1.58-1.87-1.77-2.19-.18-.31-.02-.48.14-.64.14-.14.32-.37.48-.55.16-.18.21-.31.32-.52.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.31-1.1 1.07-1.1 2.62 0 1.55 1.13 3.04 1.29 3.25.16.21 2.22 3.37 5.37 4.73.75.32 1.34.51 1.8.66.75.24 1.44.2 1.98.12.6-.09 1.88-.76 2.14-1.5.27-.75.27-1.38.19-1.51-.08-.13-.29-.21-.6-.37Z"></path></svg><span>WhatsApp</span></button>
 <div class="wa-panel" id="wa-panel" role="dialog" aria-labelledby="wa-t" hidden="">
 <div class="wa-hd"><div><p class="eyebrow">Direct contact</p><h3 id="wa-t">Message us on <em>WhatsApp</em></h3></div><button class="wa-x" id="wa-x" type="button" aria-label="Close">×</button></div>
@@ -902,12 +947,25 @@ function season(s){
 function price(a,se,g){return (PRICES[a.id]||PRICES.def)[se]+(a.id>=3?Math.max(0,Math.min(g,a.g)-2)*EXTRA:0)}
 
 // promedio ponderado
-{let s=0,n=0;APTS.forEach(a=>{if(a.r){s+=a.r*a.n;n+=a.n}});$("avg").textContent=(s/n).toFixed(2)}
+function avgCalc(){let s=0,n=0;APTS.forEach(a=>{if(a.r){s+=a.r*a.n;n+=a.n}});$("avg").textContent=(s/n).toFixed(2)}
+avgCalc();
 
 // Carrusel de clientes (lista duplicada para un bucle continuo)
 const ini=n=>n.split(/\s|&/).filter(w=>w&&/[A-ZÁÉÍÓÚ]/.test(w[0])).slice(0,2).map(w=>w[0]).join("");
 const mk=CLIENTS.map(([n,c,f,r,k])=>f?`<div class="mark logo"><span class="clogo cl-${f}" role="img" aria-label="${esc(n)}" style="height:${Math.round(84*(k||1))}px;width:${Math.round(84*(k||1)*r)}px"></span></div>`:`<div class="mark"><i style="background:${c}">${esc(ini(n))}</i>${esc(n)}</div>`).join("");
 $("track").innerHTML=mk+mk+mk+mk;
+
+// Textos de disponibilidad
+const T={avBtn:"See availability",avFree:"These dates are available according to the Airbnb calendar.",
+ avBusy:n=>`${n} night${n>1?"s":""} in these dates ${n>1?"are":"is"} already booked. Message us and we will suggest other dates or another apartment.`,
+ avWarn:(n,ap)=>`Heads up: ${n} night${n>1?"s":""} in your dates ${n>1?"are":"is"} already booked at ${ap}. The host will suggest alternatives.`,
+ avUpd:"Updated",avSync:"syncs with Airbnb every 3 hours",avBusy2:"Booked",wk:"MTWTFSS",loc:"en-US"};
+// Datos en vivo: disponibilidad (calendarios de Airbnb) y calificaciones (ratings.json)
+const DATA_BASE="../";
+let AV=null;
+const hasAv=id=>!!(AV&&AV.apts&&AV.apts[id]);
+const busy=(id,s)=>hasAv(id)&&AV.apts[id].some(([a,b])=>s>=a&&s<b);
+const busyN=(id,i,o)=>{let n=0;if(hasAv(id)&&i&&o&&o>i)for(let d=pd(i);ds(d)<o;d.setDate(d.getDate()+1))if(busy(id,ds(d)))n++;return n};
 
 // Apartamentos
 const SCOL={oro:"#9c7b52",sam:"#7f8f7d",dep:"#5f6b78",apa:"#8e5a46"};
@@ -921,7 +979,7 @@ function drawApts(){
  <div class="bd"><h3>${esc(a.name)}</h3>
  <div class="meta"><span>${a.g} guest${a.g>1?"s":""}</span><span>${a.h} bedroom${a.h>1?"s":""}</span><span>${a.b} bath${a.b==="1"?"":"s"}</span><span>${a.r?"★ "+a.r+" ("+a.n+")":"New"}</span></div>
  <div class="tags">${["Wifi","Desk",...a.tags].map(t=>`<span>${esc(t)}</span>`).join("")}</div>
- <div class="ft"><div class="pr"><small>From</small><b>${money(price(a,"reg",2))}<span> / night</span></b><small>Up to 2 guests · cleaning included</small>${a.id>=3?`<small class="ex">+COP 50,000 per extra guest / night</small>`:""}</div><div class="lk"><button type="button" class="wa-apt" data-apt="${a.id}"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.66 3.3 15.65c0 2.24.6 4.42 1.72 6.34L3.2 28.7l6.9-1.8a12.8 12.8 0 0 0 5.94 1.48h.01c7.03 0 12.75-5.67 12.75-12.66C28.8 8.66 23.07 3 16.04 3Zm0 23.24h-.01a10.6 10.6 0 0 1-5.4-1.47l-.39-.23-4.1 1.07 1.1-3.97-.26-.4a10.42 10.42 0 0 1-1.62-5.6c0-5.8 4.75-10.52 10.6-10.52 5.84 0 10.59 4.72 10.59 10.53 0 5.8-4.75 10.59-10.51 10.59Zm5.8-7.88c-.32-.16-1.88-.92-2.17-1.03-.29-.1-.5-.16-.71.16-.21.31-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.57-.94-.84-1.58-1.87-1.77-2.19-.18-.31-.02-.48.14-.64.14-.14.32-.37.48-.55.16-.18.21-.31.32-.52.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.31-1.1 1.07-1.1 2.62 0 1.55 1.13 3.04 1.29 3.25.16.21 2.22 3.37 5.37 4.73.75.32 1.34.51 1.8.66.75.24 1.44.2 1.98.12.6-.09 1.88-.76 2.14-1.5.27-.75.27-1.38.19-1.51-.08-.13-.29-.21-.6-.37Z"/></svg>Ask on WhatsApp</button><a href="${a.url}" target="_blank" rel="noopener">View on Airbnb →</a></div></div></div></article>`).join("");
+ <div class="ft"><div class="pr"><small>From</small><b>${money(price(a,"reg",2))}<span> / night</span></b><small>Up to 2 guests · cleaning included</small>${a.id>=3?`<small class="ex">+COP 50,000 per extra guest / night</small>`:""}</div><div class="lk"><button type="button" class="wa-apt" data-apt="${a.id}"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.66 3.3 15.65c0 2.24.6 4.42 1.72 6.34L3.2 28.7l6.9-1.8a12.8 12.8 0 0 0 5.94 1.48h.01c7.03 0 12.75-5.67 12.75-12.66C28.8 8.66 23.07 3 16.04 3Zm0 23.24h-.01a10.6 10.6 0 0 1-5.4-1.47l-.39-.23-4.1 1.07 1.1-3.97-.26-.4a10.42 10.42 0 0 1-1.62-5.6c0-5.8 4.75-10.52 10.6-10.52 5.84 0 10.59 4.72 10.59 10.53 0 5.8-4.75 10.59-10.51 10.59Zm5.8-7.88c-.32-.16-1.88-.92-2.17-1.03-.29-.1-.5-.16-.71.16-.21.31-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.57-.94-.84-1.58-1.87-1.77-2.19-.18-.31-.02-.48.14-.64.14-.14.32-.37.48-.55.16-.18.21-.31.32-.52.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.31-1.1 1.07-1.1 2.62 0 1.55 1.13 3.04 1.29 3.25.16.21 2.22 3.37 5.37 4.73.75.32 1.34.51 1.8.66.75.24 1.44.2 1.98.12.6-.09 1.88-.76 2.14-1.5.27-.75.27-1.38.19-1.51-.08-.13-.29-.21-.6-.37Z"/></svg>Ask on WhatsApp</button><a href="${a.url}" target="_blank" rel="noopener">View on Airbnb →</a>${hasAv(a.id)?`<button type="button" class="av-apt" data-apt="${a.id}">${T.avBtn}</button>`:""}</div></div></div></article>`).join("");
 }
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filt=b.dataset.f;hlSec=null;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));drawApts()});
 drawApts();
@@ -1012,6 +1070,32 @@ $("wa-go").addEventListener("click",e=>{if(!$("wa-apt").value){e.preventDefault(
  waLink()});
 $("apts").addEventListener("click",e=>{const b=e.target.closest(".wa-apt");if(b)waOpen(+b.dataset.apt)});
 
+// Disponibilidad
+let avId=null,avOff=0;
+function avDraw(){const now=new Date(),today=ds(now);let h="";
+ for(let k=0;k<2;k++){const f=new Date(now.getFullYear(),now.getMonth()+avOff+k,1),off=(f.getDay()+6)%7,nd=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
+  h+=`<div class="avm"><h4>${MES[f.getMonth()]} ${f.getFullYear()}</h4><div class="avd">${T.wk.split("").map(x=>`<span class="h">${x}</span>`).join("")}${"<span></span>".repeat(off)}`;
+  for(let d=1;d<=nd;d++){const s=ds(new Date(f.getFullYear(),f.getMonth(),d)),past=s<today,b=!past&&busy(avId,s);h+=`<span class="${past?"p":b?"b":"f"}"${b?` title="${T.avBusy2}"`:""}>${d}</span>`}
+  h+="</div></div>"}
+ $("av-cal").innerHTML=h;$("av-prev").disabled=avOff<=0;$("av-next").disabled=avOff>=10}
+function avOpen(id){avId=+id;avOff=0;const a=waA(id);$("av-t").innerHTML=`Apt ${a.id} · ${esc(a.name)}`;
+ $("av-upd").textContent=`${T.avUpd}: ${new Date(AV.updated).toLocaleString(T.loc,{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})} · ${T.avSync}`;
+ avDraw();$("av-back").hidden=false;$("av-panel").hidden=false;document.body.classList.add("av-open");$("av-x").focus()}
+function avClose(){$("av-back").hidden=true;$("av-panel").hidden=true;document.body.classList.remove("av-open")}
+$("av-x").addEventListener("click",avClose);$("av-back").addEventListener("click",avClose);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("av-panel").hidden)avClose()});
+$("av-prev").addEventListener("click",()=>{avOff=Math.max(0,avOff-1);avDraw()});
+$("av-next").addEventListener("click",()=>{avOff=Math.min(10,avOff+1);avDraw()});
+$("av-wa").addEventListener("click",()=>{const id=avId;avClose();waOpen(id)});
+$("apts").addEventListener("click",e=>{const b=e.target.closest(".av-apt");if(b)avOpen(b.dataset.apt)});
+function avCalc(){const el=$("c-av"),id=$("c-apt").value,i=$("c-in").value,o=$("c-out").value;
+ if(!hasAv(id)||!i||!o||o<=i){el.className="av-msg";el.textContent="";return}
+ const n=busyN(id,i,o);el.className="av-msg on "+(n?"no":"ok");el.textContent=n?T.avBusy(n):T.avFree}
+["c-apt","c-in","c-out"].forEach(id=>$(id).addEventListener("input",avCalc));$("c-apt").addEventListener("change",avCalc);
+const getJSON=f=>fetch(DATA_BASE+f,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+getJSON("availability.json").then(j=>{if(!j||!j.apts||!Object.keys(j.apts).length)return;AV=j;drawApts();avCalc()});
+getJSON("ratings.json").then(j=>{if(!j)return;APTS.forEach(a=>{const x=j[a.id];if(x&&+x.rating>0){a.r=+x.rating;a.n=+x.reviews||a.n}});avgCalc();drawApts();drawR()});
+
 // Formulario
 $("f-apt").addEventListener("change",()=>{const id=$("f-apt").value;$("f-apt").classList.remove("bad");
  $("f-who").innerHTML=id?`<strong>${esc(contactFor(id).name)}</strong>, host of Apt ${id}, will assist you.`:"The host of the apartment you choose will assist you.";$("out").className="out"});
@@ -1025,12 +1109,13 @@ $("qf").addEventListener("submit",e=>{e.preventDefault();
  o.className="out on";o.innerHTML="";
  const hd=document.createElement("p");hd.className="to";hd.innerHTML=`Your request goes to <strong>${esc(c.name)}</strong>, host of Apt ${a.id}.`;
  const pre=document.createElement("div");pre.className="msg";pre.textContent=msg;
+ const bn=busyN(a.id,v("f-in"),v("f-out")),wn=document.createElement("p");wn.className="av-msg on no";wn.textContent=bn?T.avWarn(bn,ap):"";
  const acts=document.createElement("div");acts.className="acts";
  const w=document.createElement("a");w.className="btn";w.href="https://wa.me/"+c.wa+"?text="+encodeURIComponent(msg);w.target="_blank";w.rel="noopener";w.textContent="Send on WhatsApp";
  const m=document.createElement("a");m.className="btn ghost";m.href="mailto:"+c.mail+"?subject="+encodeURIComponent("Corporate quote · "+ap+" · "+v("f-emp"))+"&body="+encodeURIComponent(msg);m.textContent="Send by email";
  const cp=document.createElement("button");cp.type="button";cp.className="btn ghost";cp.textContent="Copy";
  cp.onclick=async()=>{try{await navigator.clipboard.writeText(msg);cp.textContent="Copied"}catch{cp.textContent="Select and copy the text"}};
- acts.append(w,m,cp);o.append(hd,pre,acts);o.scrollIntoView({block:"nearest"})});
+ acts.append(w,m,cp);o.append(hd,...(bn?[wn]:[]),pre,acts);o.scrollIntoView({block:"nearest"})});
 }
 </script>
 
