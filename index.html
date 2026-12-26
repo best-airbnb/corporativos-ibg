@@ -107,7 +107,7 @@ nav.top .btn{min-height:40px;padding:0 16px;font-size:15px;flex:none}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="hero" id="inicio">
-<div class="hbg"><span class="hero-img" role="img" aria-label="Vista de Ibagué al atardecer con las montañas de la cordillera"></span>
+<div class="hbg"><span class="hero-media"><span class="hero-img" role="img" aria-label="Vista de Ibagué al atardecer con las montañas de la cordillera"></span></span>
 <div class="wrap"><div class="htxt">
 <p class="eyebrow">Alojamiento corporativo · Ibagué · Tolima</p>
 <h1>Su equipo en Ibagué, <em>como en casa.</em></h1>
@@ -626,6 +626,7 @@ footer b{font:400 22px "Bodoni Moda",serif;letter-spacing:.12em;text-transform:u
 /* hero a pantalla completa */
 .hero{padding:0!important;background:var(--bg)}
 .hero .hbg{position:relative;min-height:min(94vh,880px);display:flex;align-items:center;overflow:hidden;color:#fff}
+.hero-media{position:absolute;inset:0;overflow:hidden}
 .hero-img{position:absolute;inset:0;background-size:cover;background-position:62% center}
 .hero .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,20,18,.66) 0%,rgba(22,20,18,.42) 36%,rgba(22,20,18,.05) 64%,rgba(22,20,18,0) 100%),linear-gradient(0deg,rgba(22,20,18,.28),rgba(22,20,18,0) 28%)}
 .hero .hbg .wrap{position:relative;z-index:1;width:100%;display:block;padding-top:96px;padding-bottom:96px}
@@ -697,7 +698,8 @@ select.bad{border-color:#8e3b2e!important;box-shadow:0 0 0 1px #8e3b2e}
 .out .acts .btn{flex:1 1 100%;text-align:center}
 /* header en celular: foto arriba con más edificio, texto sobre fondo oscuro */
 .hero .hbg{display:block;min-height:0;background:#1c1b19}
-.hero-img{position:relative;display:block;height:min(112vw,480px);background-position:54% 42%}
+.hero-media{position:relative;display:block;height:min(112vw,480px)}
+.hero-img{background-position:54% 42%}
 .hero .hbg::after{inset:0 0 auto 0;height:min(112vw,480px);background:linear-gradient(180deg,rgba(28,27,25,0) 50%,rgba(28,27,25,.75) 82%,#1c1b19 100%)}
 .hero .hbg .wrap{padding-top:0;margin-top:-72px;padding-bottom:48px}
 .hero .hbg .hcap{top:14px;bottom:auto;right:14px;font-size:9px!important;text-shadow:0 1px 6px rgba(0,0,0,.45)}
@@ -789,6 +791,15 @@ footer.site-foot a{color:#d8d1c6;text-decoration:none;border-bottom:1px solid tr
 body.av-open{overflow:hidden}
 @media(hover:hover){.av-apt:hover{color:var(--ac);border-color:var(--ac)}.av-nav button:not(:disabled):hover{border-color:var(--ac);color:var(--ac)}}
 @media(max-width:600px){.av-panel{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:90dvh;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-left:0;border-right:0;border-bottom:0}.av-cal{grid-template-columns:1fr;gap:22px}.av-nav{margin-bottom:-48px}}
+
+/* ===== Header animado: movimiento lento tipo dron ===== */
+.hero-img{will-change:transform;transform-origin:72% 55%;animation:dron 26s ease-in-out infinite alternate;backface-visibility:hidden}
+@keyframes dron{
+ 0%{transform:scale(1.04) translate3d(0,0,0) rotate(0deg)}
+ 50%{transform:scale(1.10) translate3d(-1.4%,-.8%,0) rotate(.25deg)}
+ 100%{transform:scale(1.16) translate3d(-2.6%,-1.6%,0) rotate(-.15deg)}}
+@media(max-width:600px){.hero-img{transform-origin:60% 50%;animation-duration:22s}}
+@media(prefers-reduced-motion:reduce){.hero-img{animation:none;transform:none}}
 /* ===== Efectos al pasar el cursor ===== */
 .btn,.chip,.tab,.rb,.sec,.apt .ft a,.rcard a,nav.top .links a,.d{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
 @media(hover:hover){
